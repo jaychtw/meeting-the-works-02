@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0911">
+<title>Meeting the Works II · The Midnight Theatre</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <symbol viewBox="0 0 24 24" id="book"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
+ <symbol viewBox="0 0 24 24" id="sound"><path d="M3 9h4l5-4v14l-5-4H3zM15 8q4 4 0 8M18 5q7 7 0 14"/></symbol>
+ <symbol viewBox="0 0 24 24" id="quiet"><path d="M3 9h4l5-4v14l-5-4H3zM16 9l6 6m0-6-6 6"/></symbol>
+ <symbol viewBox="0 0 24 24" id="left"><path d="M20 12H4l7-7m-7 7 7 7"/></symbol>
+ <symbol viewBox="0 0 24 24" id="right"><path d="M4 12h16l-7-7m7 7-7 7"/></symbol>
+ <symbol viewBox="0 0 24 24" id="cross"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+ <symbol viewBox="0 0 24 24" id="pause"><path d="M8 5v14M16 5v14" stroke-width="3"/></symbol>
+ <symbol viewBox="0 0 24 24" id="play"><path d="M7 4l12 8-12 8z"/></symbol>
+ <symbol viewBox="0 0 24 24" id="repeat"><path d="M3 5v6h6M3 11a9 9 0 1 1 2 7"/></symbol>
+ <symbol viewBox="0 0 24 24" id="expand"><path d="M4 10V4h6M14 4h6v6M4 14v6h6M20 14v6h-6"/></symbol>
+</svg>
+<main id="house">
+<canvas id="view" role="img" aria-label="An aisle lined with six miniature theatres"></canvas>
+<div id="top">
+ <div id="mark"><span id="brand">Meeting the Works <em>II</em></span><small id="subtitle">The Midnight Theatre</small></div>
+ <div class="bar">
+  <button id="music"><svg><use href="#sound"/></svg></button>
+  <button id="language">繁</button>
+  <button id="programme"><svg><use href="#book"/></svg><span id="progName">Programme</span></button>
+  <button id="fullscreen" hidden><svg><use href="#expand"/></svg></button>
+ </div>
+</div>
+<div id="ready">✧</div>
+<div id="navigation" hidden>
+ <div id="help"></div>
+ <div class="controls">
+  <button id="before" class="circle"><svg><use href="#left"/></svg></button>
+  <button id="watch"><span id="ordinal">I</span><span id="action">Raise curtain</span></button>
+  <button id="next" class="circle"><svg><use href="#right"/></svg></button>
+ </div>
+</div>
+<div id="performance" hidden>
+ <div id="caption" aria-live="polite" aria-atomic="true"><div id="speaker"></div><div id="words"></div></div>
+ <div id="track"><i></i></div>
+ <div id="transport">
+  <button id="exit"><svg><use href="#left"/></svg><span id="aisleText"></span></button>
+  <button id="again"><svg><use href="#repeat"/></svg></button>
+  <button id="hold"><svg><use href="#pause"/></svg></button>
+  <button id="advance"><span id="skipText"></span><svg><use href="#right"/></svg></button>
+ </div>
+</div>
+<div id="epilogue" hidden>
+ <div id="introduction"><div id="byline"></div><h1 id="writer"></h1><p id="bio"></p></div>
+ <div class="controls">
+   <button id="reflect" class="gold"></button><button id="credits" hidden></button><button id="return" hidden></button>
+ </div>
+</div>
+<p class="sr" id="announce" role="status"></p>
+</main>
+<dialog id="guide" aria-labelledby="guideTitle">
+ <div class="page">
+ <div class="heading"><h2 id="guideTitle">Programme</h2><button id="shut"><svg><use href="#cross"/></svg></button></div>
+ <section id="folio" hidden><h3 id="folioTitle"></h3><p id="folioText"></p></section>
+ <p id="guideText"></p>
+ <div id="list"></div>
+ <details id="info"><summary id="infoTitle"></summary><div id="notes"></div></details>
+ <label><input type="checkbox" id="voice"><span id="voiceLabel"></span></label>
+ <label><input type="checkbox" id="calm"><span id="calmLabel"></span></label>
+ <p id="closing"></p>
+ <button id="beginAgain"></button>
+ </div>
+</dialog>
+<script src="src/book.js"></script>
+<script src="src/paper.js"></script>
+<script src="src/scenes.js"></script>
+<script src="src/theatre.js"></script>
+<script src="src/sound.js"></script>
+<script src="src/game.js"></script>
+</body></html>
