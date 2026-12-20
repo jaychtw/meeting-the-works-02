@@ -2,14 +2,16 @@
 
 *To be is the only option.*
 
+[Play at Jolly Chubby Studio](https://jollychubbystudio.com/meeting-the-works-02/) · [The Midnight Theatre](https://jollychubbystudio.com/meeting-the-works-02/#midnight) · [The Unwritten Sea](https://jollychubbystudio.com/meeting-the-works-02/#sea)
+
 ## Two ways into a play
 
-[Download the complete volume](https://github.com/jaychtw/meeting-the-works-02/raw/refs/heads/review/two-modules/Meeting-the-Works-II-Complete.html) and open the saved HTML file. The entrance offers both experiences in English and Traditional Chinese. Both can run offline. Use the bar above the game to switch between them or return to the entrance.
+[Download the complete volume](https://github.com/jaychtw/meeting-the-works-02/raw/refs/heads/main/Meeting-the-Works-II-Complete.html) and open the saved HTML file. The entrance offers both experiences in English and Traditional Chinese. Both can run offline. Use the bar above the game to switch between them or return to the entrance.
 
 **I · [The Midnight Theatre](midnight/README.md)**  
 Walk a candlelit aisle, lift the curtains on five miniature performances and approach the looking glass. The original review build is preserved in full under `midnight/`. Its standalone file is byte-identical to the approved theatre.
 
-**II · [The Unwritten Sea](https://github.com/jaychtw/meeting-the-works-02/raw/refs/heads/review/two-modules/The-Unwritten-Sea.html)**  
+**II · [The Unwritten Sea](https://github.com/jaychtw/meeting-the-works-02/raw/refs/heads/main/The-Unwritten-Sea.html)**  
 A manuscript takes the shape of a ship. At each of four shores, a line from Shakespeare opens the way. Steer into a word to write the next line of your own sonnet. You can keep a poem, revise it one line at a time or sail again. No time limits, network services or account needed.
 
 下載完整雙篇章的 HTML 檔，在瀏覽器開啟即可離線遊玩。點「繁」切換語言。上方的導覽列可切換篇章，或回到選單。
@@ -50,4 +52,4 @@ node tests/vessel.cjs
 
 The build reads the frozen first module and packages the second. The tests compare the packaged resources, enumerate possible poems, measure hull clearance across 1,315 ship poses and simulate controls with browser and graphics interfaces mocked. They do not test live browser layout, speech synthesis or device audio.
 
-This is a review branch for JollyChubby Studio.
+The modular lobby is in `lobby.html`. The build creates the offline edition and a self-contained `index.html` with social preview metadata. The original illustrated cover is in `press/`.

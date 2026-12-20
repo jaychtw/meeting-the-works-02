@@ -4,7 +4,7 @@
 
 A chandelier burns over a red carpet. Six little theatres line the aisle, each with its own curtain. You can walk past a play, stop for one scene or see the whole programme in about three minutes.
 
-[Download the self-contained edition](https://github.com/jaychtw/meeting-the-works-02/raw/refs/heads/review/midnight-theatre/Meeting-the-Works-II.html) and open the saved file in a modern browser. No connection or account is required. For hosting, serve this directory over HTTP and open the modular `index.html`.
+[Download the self-contained edition](https://github.com/jaychtw/meeting-the-works-02/raw/refs/heads/main/midnight/Meeting-the-Works-II.html) and open the saved file in a modern browser. No connection or account is required. For hosting, serve this directory over HTTP and open the modular `index.html`.
 
 **與作品相遇 II・午夜劇場**
 
@@ -52,4 +52,4 @@ The canvas renderer builds a moving perspective aisle, keeps a separate cached m
 
 [Text, artwork and historical sources](CREDITS.md)
 
-Review build for JollyChubby Studio.
+Part of Meeting the Works II at Jolly Chubby Studio.
