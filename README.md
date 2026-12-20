@@ -44,9 +44,10 @@ Serve the repository root on a static server to use `index.html`. Direct routes 
 node tools/build.mjs
 node tests/collection.cjs
 node tests/voyage.cjs
+node tests/vessel.cjs
 (cd midnight && node tests/tour.cjs)
 ```
 
-The build reads the frozen first module and packages the second. The tests compare the packaged resources, enumerate possible poems and simulate controls with browser and graphics interfaces mocked. They do not test live browser layout, speech synthesis or device audio.
+The build reads the frozen first module and packages the second. The tests compare the packaged resources, enumerate possible poems, measure hull clearance across 1,315 ship poses and simulate controls with browser and graphics interfaces mocked. They do not test live browser layout, speech synthesis or device audio.
 
 This is a review branch for JollyChubby Studio.
