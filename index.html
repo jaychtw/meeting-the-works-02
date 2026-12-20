@@ -1,81 +1,102 @@
 <!doctype html>
-<html lang="en">
-<head>
+<html lang="en"><head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0d0911">
-<title>Meeting the Works II · The Midnight Theatre</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Meeting the Works II · William Shakespeare</title>
+<meta name="theme-color" content="#0e0e19">
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="style.css">
-</head>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0c0d18;color:#fff3d9;text-align:center;font-family:Georgia,"Times New Roman","Songti TC",serif}
+button{color:inherit;font:inherit;background:none;cursor:pointer;border:0;touch-action:manipulation}button:focus-visible{outline:2px solid #ffcd78;outline-offset:3px}
+[hidden]{display:none!important}
+#lobby{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:5vh 5vw 4vh;background:radial-gradient(ellipse at 50% 65%,#343349,#121422 60%,#090b15)}
+#language{position:absolute;top:max(2.5vh,env(safe-area-inset-top));right:max(3vw,env(safe-area-inset-right));font:16px system-ui;min-width:44px;height:44px}
+#series,.num,#studio{font:500 clamp(10px,1vw,16px)/1.5 system-ui,sans-serif;letter-spacing:.25em;color:#f2ca89;text-transform:uppercase}
+#series:before,#series:after{content:'✦';font-size:.75em;vertical-align:middle;padding:0 1em}
+h1{font-style:italic;letter-spacing:-.04em;font-size:clamp(40px,min(6.4vw,8vh),96px);font-weight:400;margin:1vh auto 4.5vh}
+#modules{display:grid;gap:clamp(16px,2vw,38px);grid-template-columns:1fr 1fr;width:min(90vw,1500px)}
+.choose{padding:0;isolation:isolate;position:relative;height:clamp(295px,55vh,730px);border:1px solid #bb9060;display:flex;flex-direction:column;align-items:center;justify-content:end;overflow:hidden;padding-bottom:clamp(18px,3.8vh,51px);box-shadow:0 14px 50px #02030ba1}
+.choose:before,.choose:after{content:'';position:absolute;z-index:-1;inset:0}
+.choose:before{background:linear-gradient(transparent 35%,#0b0c142b 52%,#070813ed 88%);z-index:0}
+.choose:after{border:1px solid #ffda9047;inset:6px;z-index:1}
+.choose img{display:block;position:absolute;top:0;left:0;width:100%;height:85%;object-fit:cover;z-index:-2;transition:transform .8s}
+.choose:hover img{transform:scale(1.044)}.choose:hover{border-color:#ffedb7}
+.choose span{z-index:2;text-shadow:0 2px 12px #030312}
+.num{font-size:clamp(10px,1vw,15px)}.title{font-size:clamp(27px,min(3.1vw,4.8vh),54px);letter-spacing:-.03em;line-height:1.2;margin:.22em 0}
+.desc{font-size:clamp(15px,1.36vw,23px);line-height:1.3;color:#f8dfb9}
+#studio{font-size:11px;letter-spacing:.31em;margin-top:5vh;color:#e3c095}
+#bar{height:calc(34px + env(safe-area-inset-top));padding-top:env(safe-area-inset-top);display:flex;justify-content:space-between;align-items:center;background:#090e18;border-bottom:1px solid #c1965e66;font:13px system-ui,sans-serif;letter-spacing:.03em;color:#edd8b4}
+#bar button{padding:0 2vw;height:100%}#bar button:hover{color:#fff}#bar span{font:italic 16px Georgia}
+#player{display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidden}#player iframe{width:100%;flex:1;border:0;min-height:0}
+@media(max-aspect-ratio:1/1){h1{font-size:min(8.2vw,6vh);margin:1.1vh auto 3vh}#series{font-size:10px;letter-spacing:.18em}
+#modules{grid-template-columns:1fr;gap:2vh}.choose{height:max(200px,33vh);padding-bottom:2.3vh}
+.choose img{object-position:center 45%;height:99%}.choose:before{background:linear-gradient(transparent 20%,#07081329 45%,#070813f2 94%)}
+.desc{font-size:15px}#lobby{padding-top:7vh}#studio{margin-top:3vh}#bar span{display:none}}
+@media(max-height:500px) and (min-aspect-ratio:1/1){.choose{height:60vh;min-height:160px;padding-bottom:10px}.desc,#studio{display:none}.title{font-size:23px}h1{font-size:32px;margin-bottom:2.6vh}#bar{height:28px}}
+@media(prefers-reduced-motion:reduce){.choose img{transition:none!important;transform:none!important}}
+</style></head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
- <symbol viewBox="0 0 24 24" id="book"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
- <symbol viewBox="0 0 24 24" id="sound"><path d="M3 9h4l5-4v14l-5-4H3zM15 8q4 4 0 8M18 5q7 7 0 14"/></symbol>
- <symbol viewBox="0 0 24 24" id="quiet"><path d="M3 9h4l5-4v14l-5-4H3zM16 9l6 6m0-6-6 6"/></symbol>
- <symbol viewBox="0 0 24 24" id="left"><path d="M20 12H4l7-7m-7 7 7 7"/></symbol>
- <symbol viewBox="0 0 24 24" id="right"><path d="M4 12h16l-7-7m7 7-7 7"/></symbol>
- <symbol viewBox="0 0 24 24" id="cross"><path d="M5 5l14 14M5 19 19 5"/></symbol>
- <symbol viewBox="0 0 24 24" id="pause"><path d="M8 5v14M16 5v14" stroke-width="3"/></symbol>
- <symbol viewBox="0 0 24 24" id="play"><path d="M7 4l12 8-12 8z"/></symbol>
- <symbol viewBox="0 0 24 24" id="repeat"><path d="M3 5v6h6M3 11a9 9 0 1 1 2 7"/></symbol>
- <symbol viewBox="0 0 24 24" id="expand"><path d="M4 10V4h6M14 4h6v6M4 14v6h6M20 14v6h-6"/></symbol>
-</svg>
-<main id="house">
-<canvas id="view" role="img" aria-label="An aisle lined with six miniature theatres"></canvas>
-<div id="top">
- <div id="mark"><span id="brand">Meeting the Works <em>II</em></span><small id="subtitle">The Midnight Theatre</small></div>
- <div class="bar">
-  <button id="music"><svg><use href="#sound"/></svg></button>
-  <button id="language">繁</button>
-  <button id="programme"><svg><use href="#book"/></svg><span id="progName">Programme</span></button>
-  <button id="fullscreen" hidden><svg><use href="#expand"/></svg></button>
- </div>
+<main id="lobby">
+<button id="language">繁</button>
+<div id="series">Meeting the Works II</div><h1 id="author">William Shakespeare</h1>
+<div id="modules">
+<button class="choose" id="one"><img src="covers/theatre.webp" alt=""><span class="num" id="a1"></span><span class="title" id="b1"></span><span class="desc" id="c1"></span></button>
+<button class="choose" id="two"><img src="covers/sea.webp" alt=""><span class="num" id="a2"></span><span class="title" id="b2"></span><span class="desc" id="c2"></span></button>
 </div>
-<div id="ready">✧</div>
-<div id="navigation" hidden>
- <div id="help"></div>
- <div class="controls">
-  <button id="before" class="circle"><svg><use href="#left"/></svg></button>
-  <button id="watch"><span id="ordinal">I</span><span id="action">Raise curtain</span></button>
-  <button id="next" class="circle"><svg><use href="#right"/></svg></button>
- </div>
-</div>
-<div id="performance" hidden>
- <div id="caption" aria-live="polite" aria-atomic="true"><div id="speaker"></div><div id="words"></div></div>
- <div id="track"><i></i></div>
- <div id="transport">
-  <button id="exit"><svg><use href="#left"/></svg><span id="aisleText"></span></button>
-  <button id="again"><svg><use href="#repeat"/></svg></button>
-  <button id="hold"><svg><use href="#pause"/></svg></button>
-  <button id="advance"><span id="skipText"></span><svg><use href="#right"/></svg></button>
- </div>
-</div>
-<div id="epilogue" hidden>
- <div id="introduction"><div id="byline"></div><h1 id="writer"></h1><p id="bio"></p></div>
- <div class="controls">
-   <button id="reflect" class="gold"></button><button id="credits" hidden></button><button id="return" hidden></button>
- </div>
-</div>
-<p class="sr" id="announce" role="status"></p>
+<div id="studio">JollyChubby Studio</div>
 </main>
-<dialog id="guide" aria-labelledby="guideTitle">
- <div class="page">
- <div class="heading"><h2 id="guideTitle">Programme</h2><button id="shut"><svg><use href="#cross"/></svg></button></div>
- <section id="folio" hidden><h3 id="folioTitle"></h3><p id="folioText"></p></section>
- <p id="guideText"></p>
- <div id="list"></div>
- <details id="info"><summary id="infoTitle"></summary><div id="notes"></div></details>
- <label><input type="checkbox" id="voice"><span id="voiceLabel"></span></label>
- <label><input type="checkbox" id="calm"><span id="calmLabel"></span></label>
- <p id="closing"></p>
- <button id="beginAgain"></button>
- </div>
-</dialog>
-<script src="src/book.js"></script>
-<script src="src/paper.js"></script>
-<script src="src/scenes.js"></script>
-<script src="src/theatre.js"></script>
-<script src="src/sound.js"></script>
-<script src="src/game.js"></script>
-</body></html>
+<section id="player" hidden>
+<div id="bar"><button id="back"></button><span>Meeting the Works II</span><button id="other"></button></div>
+</section>
+<script>
+'use strict';
+const by=id=>document.getElementById(id),names=['midnight','sea'];
+let lang=0,live=-1,previous=null;
+try{lang=Number(localStorage.getItem('works-2-lang')==='1')}catch{}
+const phrase=(a,b)=>lang?b:a;
+function print(id,a,b){by(id).textContent=phrase(a,b)}
+function label(){
+ document.documentElement.lang=lang?'zh-Hant':'en';
+ print('language','繁','EN');print('series','Meeting the Works II','與作品相遇 II');print('author','William Shakespeare','威廉・莎士比亞');
+ print('a1','Module I','篇章 I');print('b1','The Midnight Theatre','午夜劇場');print('c1','Walk the aisle. Raise the curtains.','走進劇院，揭開一幕幕好戲。');
+ print('a2','Module II','篇章 II');print('b2','The Unwritten Sea','未寫之海');print('c2','Sail through four plays. Write a sonnet.','航過四齣戲，寫下你的十四行詩。');
+ print('back','‹  Both modules','‹  回到選單');
+ by('other').textContent=by(live===0?'b2':'b1').textContent+'  ›'
+}
+function openPart(i){
+ const last=live;live=i;
+ if(previous){previous.remove();previous=null}
+ by('lobby').hidden=i!==-1;by('player').hidden=i===-1;label();
+ if(i===-1){
+  if(last>=0)by(last?'two':'one').focus();return
+ }
+ const child=document.createElement('iframe');
+ child.title=by(i?'b2':'b1').textContent;child.allowFullscreen=true;
+ child.onload=()=>{
+  if(previous!==child)return;
+  try{
+   const doc=child.contentDocument;
+   if(doc&&(doc.documentElement.lang==='zh-Hant')!==!!lang){
+    const change=doc.getElementById(i?'lang':'language');
+    const attempt=()=>{if(!doc.getElementById(i?'loading':'ready')?.hidden)return false;
+     if((doc.documentElement.lang==='zh-Hant')!==!!lang)change.click();return true};
+    if(!attempt()){
+     const ob=new MutationObserver(()=>{if(attempt())ob.disconnect()});ob.observe(doc.body,{attributes:true,subtree:true})
+    }
+   }
+   child.contentDocument?.addEventListener('click',e=>{
+    if(e.target.closest('#lang,#language')){
+     lang=+(doc.documentElement.lang==='zh-Hant');label();try{localStorage.setItem('works-2-lang',String(lang))}catch{}
+    }
+   });
+  }catch{}
+  child.focus()
+ };
+ if(window.editions)child.srcdoc=window.editions[i];else child.src=names[i]+'/index.html';
+ previous=child;by('player').append(child)
+}
+by('language').onclick=()=>{lang=1-lang;label();try{localStorage.setItem('works-2-lang',String(lang))}catch{}};
+by('one').onclick=()=>openPart(0);by('two').onclick=()=>openPart(1);
+by('back').onclick=()=>openPart(-1);by('other').onclick=()=>openPart(1-live);
+openPart(names.indexOf(location.hash.slice(1)));
+</script></body></html>

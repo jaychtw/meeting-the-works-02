@@ -1,55 +1,52 @@
-# Meeting the Works II · The Midnight Theatre
+# Meeting the Works II · William Shakespeare
 
 *To be is the only option.*
 
-A chandelier burns over a red carpet. Six little theatres line the aisle, each with its own curtain. You can walk past a play, stop for one scene or see the whole programme in about three minutes.
+## Two ways into a play
 
-[Download the self-contained edition](https://github.com/jaychtw/meeting-the-works-02/raw/refs/heads/review/midnight-theatre/Meeting-the-Works-II.html) and open the saved file in a modern browser. No connection or account is required. For hosting, serve this directory over HTTP and open the modular `index.html`.
+[Download the complete volume](https://github.com/jaychtw/meeting-the-works-02/raw/refs/heads/review/two-modules/Meeting-the-Works-II-Complete.html) and open the saved HTML file. The entrance offers both experiences in English and Traditional Chinese. Both can run offline. Use the bar above the game to switch between them or return to the entrance.
 
-**與作品相遇 II・午夜劇場**
+**I · [The Midnight Theatre](midnight/README.md)**  
+Walk a candlelit aisle, lift the curtains on five miniature performances and approach the looking glass. The original review build is preserved in full under `midnight/`. Its standalone file is byte-identical to the approved theatre.
 
-穿過燈光昏暗的劇院走道，六座迷你舞台在面前依次展開。點一下銘牌或向上滑動，就能揭開布幕。看完一場，腳步會帶你走到下一站。你也可以打開節目單，自由選戲，或直接前往最後一座舞台。下載單一 HTML 檔後，用瀏覽器開啟即可離線遊玩。按「繁」切換成繁體中文。
+**II · [The Unwritten Sea](https://github.com/jaychtw/meeting-the-works-02/raw/refs/heads/review/two-modules/The-Unwritten-Sea.html)**  
+A manuscript takes the shape of a ship. At each of four shores, a line from Shakespeare opens the way. Steer into a word to write the next line of your own sonnet. You can keep a poem, revise it one line at a time or sail again. No time limits, network services or account needed.
 
-## Walk the aisle
+下載完整雙篇章的 HTML 檔，在瀏覽器開啟即可離線遊玩。點「繁」切換語言。上方的導覽列可切換篇章，或回到選單。
 
-| Action | Pointer or touch | Keyboard |
+**I・午夜劇場**　沿著昏暗的走道探索五齣迷你戲劇，在最後一面鏡子前停下腳步。
+
+**II・未寫之海**　駕著手稿摺成的小船，航過四齣戲。每次選擇一個詞，航跡便化作一行詩。十四行寫完後，可以把詩與畫一起存下來。英文原詩遵循莎士比亞十四行詩的押韻方式，繁體中文為詩意譯文。
+
+### The Unwritten Sea controls
+
+| Action | Pointer | Keys |
 | --- | --- | --- |
-| Walk one stop | Arrows, horizontal swipe or scroll | Arrows or WASD |
-| Watch | Touch any visible stage, tap its plaque, swipe up or choose Raise curtain | Space or Enter |
-| Pause and resume | Touch the scene or pause control | P or Space |
-| Replay, return or advance | Replay arrow, Aisle or Next | R, Escape or right arrow |
-| Programme and options | Book | G |
-| Sound | Speaker | M |
-| Last stage | Touch the glass or wait seven seconds | Space or Enter |
+| Choose a word | Tap a word or drag the ship toward it | Left or right arrow, A or D |
+| Continue after a line | Tap the water or the right chevron | Space |
+| Undo the latest choice | Curved arrow | U |
+| Read the folio or change reading settings | Book | F |
+| Pause or mute | Pause or speaker | P or M |
 
-The programme gives a short note on each scene. Choose a title to walk there. A gold star marks a performance seen to the end. Walk again preserves the marks. Every scene is optional. Where local storage is available, this browser remembers the last stop, completed performances and preferences. A new browser or file location may start a separate visit.
+Use the folio to enable reduced motion or an installed English speaking voice. The poem can be exported as an illustrated 1440 × 2190 PNG in the selected language. A separate local save for each module keeps completed choices or performances when the browser permits storage. Switching away from a module leaves the current performance or reading. The saved progress is scoped to the browser and file location.
 
-The English and Traditional Chinese captions follow each performer. The score is generated locally. Enable spoken English in the programme if your browser lists an installed English voice. Timing and pronunciation vary by device. Reduced motion shortens the camera moves and softens lightning.
+### A voyage of fourteen choices
 
-## Tonight’s programme
+Three quatrains cross Verona, Dunsinane and the wood outside Athens. A final couplet returns Prospero’s magic to the sea. The 28 original alternatives produce 16,384 possible English sonnets. The rhyme scheme is ABAB CDCD EFEF GG. Only the opening passages and Sonnet 18 epigraph are Shakespeare’s own words. The new verse and translations were written for this edition. See [sources and artwork](sea/CREDITS.md).
 
-| Stage | Play | Moment |
-| --- | --- | --- |
-| I | Romeo and Juliet | The orchard beneath Juliet’s balcony |
-| II | Macbeth | Three witches at the cauldron |
-| III | A Midsummer Night’s Dream | Titania wakes to Bottom’s song |
-| IV | The Tempest | A storm at sea |
-| V | Hamlet | The soliloquy at Elsinore |
-| VI | The last curtain | A mirror and an afterword |
+The WebGL water shader samples engraved scenic plates through a moving wave field. Canvas draws the projected paper hull, wind-filled sails, rigging, wake and effects. A Canvas water renderer supports browsers without WebGL. Web Audio scores the passage with a melodic response to each choice.
 
-## Build and check
+### Run and test
 
-Use Node 20 or later. No package install is needed.
+Serve the repository root on a static server to use `index.html`. Direct routes are `#midnight` and `#sea`. To play directly from disk use the complete edition or one of the two standalone files. No build dependencies beyond Node 20+.
 
 ```sh
-node tools/pack.mjs
-node tests/tour.cjs
+node tools/build.mjs
+node tests/collection.cjs
+node tests/voyage.cjs
+(cd midnight && node tests/tour.cjs)
 ```
 
-The packer embeds the complete artwork, style and scripts in one file. The tests compare every embedded asset and script to the sources, then run the release with simulated browser interfaces at four frame rates in both orientations. They exercise clock transitions, gestures, captions, programme, persistence, replay and both endings. They cannot verify live audio, speech availability or browser layout.
+The build reads the frozen first module and packages the second. The tests compare the packaged resources, enumerate possible poems and simulate controls with browser and graphics interfaces mocked. They do not test live browser layout, speech synthesis or device audio.
 
-The canvas renderer builds a moving perspective aisle, keeps a separate cached miniature for each stage and draws each scene with jointed vector paper figures. The three WebP plates are local. Canvas pixel access for the proscenium requires the self-contained edition or a same-origin static server. Opening the modular index directly from disk is not supported by all browsers.
-
-[Text, artwork and historical sources](CREDITS.md)
-
-Review build for JollyChubby Studio.
+This is a review branch for JollyChubby Studio.

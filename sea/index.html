@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0c1628"><link rel="icon" href="data:,">
+<title>The Unwritten Sea · Meeting the Works II</title><link rel="stylesheet" href="sea.css"></head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="speaker" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM15 8q4 4 0 8M18 5q7 7 0 14"/></symbol>
+ <symbol id="mute" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9l6 6m0-6-6 6"/></symbol>
+ <symbol id="pages" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14M7 4V2l5 3"/></symbol>
+ <symbol id="stop" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3"/></symbol>
+ <symbol id="sailOn" viewBox="0 0 24 24"><path d="M7 4l12 8-12 8z"/></symbol>
+ <symbol id="reverse" viewBox="0 0 24 24"><path d="M8 4l-6 6 6 6m-6-6h11q9 0 8 10"/></symbol>
+</svg>
+<main>
+ <canvas id="sea" aria-hidden="true"></canvas><canvas id="deck" role="img" aria-label="A folded paper ship sailing into verse."></canvas>
+ <header>
+  <div id="ident"><small id="where"></small><strong id="work"></strong></div>
+  <nav>
+   <button id="lang">繁</button><button id="sound"><svg><use href="#speaker"/></svg></button>
+   <button id="pause"><svg><use href="#stop"/></svg></button>
+   <button id="journal"><svg><use href="#pages"/></svg><span id="journalName">Folio</span></button>
+  </nav>
+ </header>
+ <div id="loading">✦</div>
+ <div id="choice" hidden><button id="west"></button><button id="east"></button></div>
+ <footer hidden>
+  <div id="start" hidden><h1 id="name">The Unwritten Sea</h1><button class="primary" id="begin"></button></div>
+  <div id="verse" aria-live="polite" aria-atomic="true"><small id="lineHead"></small><p id="lineText"></p></div>
+  <button id="pass" hidden>›</button>
+  <div id="thread"></div>
+  <button id="undo" hidden><svg><use href="#reverse"/></svg></button>
+ </footer>
+ <div id="cover" hidden><button class="primary" id="resume"></button></div>
+</main>
+<dialog id="folio" aria-labelledby="folioTitle">
+ <section><button id="close">×</button><small id="plate"></small><h2 id="folioTitle"></h2>
+ <div id="script"></div><p id="motto"></p><p id="colophon"></p>
+ <div id="tools"><button id="print"></button><button id="amend"></button><button id="again"></button><button id="continue"></button></div>
+ <details id="instructions"><summary id="options"></summary><p id="help"></p><div id="sources"></div>
+ <label><input type="checkbox" id="calm"><span id="calmText"></span></label>
+ <label><input type="checkbox" id="recite"><span id="voices"></span></label></details>
+ </section>
+</dialog>
+<script src="src/folio.js"></script><script src="src/water.js"></script>
+<script src="src/vessel.js"></script><script src="src/spells.js"></script>
+<script src="src/score.js"></script><script src="src/play.js"></script>
+</body></html>
